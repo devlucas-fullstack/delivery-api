@@ -12,5 +12,11 @@ deliveryLogsRouter.post(
   allowRoles("sale"),
   deliveryLogsController.create
 );
+deliveryLogsRouter.get(
+  "/:delivery_id/show",
+  authMiddleware,
+  allowRoles("sale", "customer"),
+  deliveryLogsController.show
+);
 
 export default deliveryLogsRouter;
