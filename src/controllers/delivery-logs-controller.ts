@@ -44,13 +44,18 @@ class DeliveryLogsController {
     const { delivery_id } = paramsSchema.parse(req.params);
 
     const delivery = await prisma.delivery.findUnique({
-      where: {
-        id: delivery_id,
-      },
+      where: { id: delivery_id },
     });
 
-    if (req.user?.role === "customer" && req.user?.id !== delivery?.userId) {
-      throw new AppError("O usuário só pode vê apenas os seus pedidos!", 401);
+    if (!delivery) {
+      throw new AppError("Entrega não encontrada!", 404);
+    }
+
+    if (req.user.role === "customer" && req.user.id !== delivery.userId) {
+      throw new AppError(
+        "O usuário só pode visualizar os próprios pedidos!",
+        403
+      );
     }
 
     return res.json(delivery);
