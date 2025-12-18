@@ -21,7 +21,7 @@ class SessionsController {
       throw new AppError("Email e/ou senha inválido!", 401);
     }
 
-    const passwordMatched = compare(password, user.password);
+    const passwordMatched = await compare(password, user.password);
 
     if (!passwordMatched) {
       throw new AppError("Email e/ou senha inválido!", 401);
@@ -33,7 +33,7 @@ class SessionsController {
       subject: String(user.id),
     });
 
-    return res.status(201).json({ token });
+    return res.status(200).json({ token });
   }
 }
 

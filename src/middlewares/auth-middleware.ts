@@ -3,6 +3,11 @@ import { AppError } from "@/utils/AppError";
 import { verify } from "jsonwebtoken";
 import { Request, Response, NextFunction } from "express";
 
+interface JwtPayload {
+  sub: string;
+  role: string;
+}
+
 function authMiddleware(
   request: Request,
   response: Response,
@@ -17,9 +22,12 @@ function authMiddleware(
   const [, token] = authHeader.split(" ");
 
   try {
-    const decoded = verify(token, jwtConfig.jwt.secret);
+    const decoded = verify(token, jwtConfig.jwt.secret) as JwtPayload;
 
-    request.user = decoded;
+    request.user = {
+      id: decoded.sub,
+      role: decoded.role,
+    };
 
     return next();
   } catch (error) {
