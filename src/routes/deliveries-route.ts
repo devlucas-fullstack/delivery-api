@@ -8,6 +8,8 @@ const deliveriesController = new DeliveriesController();
 
 deliveriesRouter.use(authMiddleware);
 deliveriesRouter.use(allowRoles("sale"));
+
 deliveriesRouter.post("/", deliveriesController.create);
+deliveriesRouter.get("/", deliveriesController.index);
 
 export default deliveriesRouter;
