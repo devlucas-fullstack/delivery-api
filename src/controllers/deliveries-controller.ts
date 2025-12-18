@@ -35,6 +35,30 @@ class DeliveriesController {
 
     return res.json(deliveries);
   }
+
+  async update(req: Request, res: Response) {
+    const bodyParams = z.object({
+      id: z.string().uuid(),
+    });
+
+    const bodySchema = z.object({
+      status: z.enum(["processing", "shipped", "delivered"]),
+    });
+
+    const { id } = bodyParams.parse(req.params);
+    const { status } = bodySchema.parse(req.body);
+
+    await prisma.delivery.update({
+      data: {
+        status,
+      },
+      where: {
+        id,
+      },
+    });
+
+    return res.json();
+  }
 }
 
 export { DeliveriesController };

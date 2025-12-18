@@ -11,5 +11,6 @@ deliveriesRouter.use(allowRoles("sale"));
 
 deliveriesRouter.post("/", deliveriesController.create);
 deliveriesRouter.get("/", deliveriesController.index);
+deliveriesRouter.patch("/:id/status", deliveriesController.update);
 
 export default deliveriesRouter;
