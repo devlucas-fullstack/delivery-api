@@ -18,6 +18,10 @@ class DeliveryLogsController {
       },
     });
 
+    if (delivery?.status === "delivered") {
+      throw new AppError("Pedido já foi entregue!");
+    }
+
     if (!delivery) {
       throw new AppError("Entrega não exite!", 404);
     }
