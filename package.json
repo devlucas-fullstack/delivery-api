@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "Api para entrega de encomendas",
   "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "tsx --watch src/server.ts",
-    "build": "tsup src --out-dir build"
+    "build": "tsup src --out-dir build",
+    "dev": "node build/server.js"
   },
   "author": "Lucas Vinicius",
   "license": "ISC",
